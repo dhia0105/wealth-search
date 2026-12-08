@@ -1,93 +1,336 @@
-alembic==1.20.1           # via -r requirements.in
-annotated-doc==0.0.7      # via fastapi, typer
-annotated-types==0.8.0    # via pydantic
-anyio==4.16.0             # via fastapi, httpx, httpx2, starlette, watchfiles
-certifi==2026.11.20       # via httpcore, httpx, requests
-charset-normalizer==3.5.3  # via requests
-click==8.5.1              # via huggingface-hub, rq, uvicorn
-cloudpickle==3.1.3        # via joblib
-croniter==7.0.0           # via rq
-deprecated==3.0.1         # via limits
-dnspython==2.9.2          # via email-validator
-email-validator==2.4.0    # via -r requirements.in
-fastapi==0.165.1          # via -r requirements.in
-filelock==4.3.3           # via huggingface-hub, torch
-fsspec==2026.9.0          # via huggingface-hub, torch
-googleapis-common-protos==1.76.0  # via opentelemetry-exporter-otlp-proto-http
-greenlet==3.5.6           # via -r requirements.in
-h11==0.16.0               # via httpcore, httpcore2, uvicorn
-hf-xet==1.8.0             # via huggingface-hub
-httpcore==1.0.9           # via httpx
-httpcore2==2.18.0         # via httpx2
-httptools==0.9.0          # via uvicorn
-httpx==0.29.0             # via -r requirements.in
-httpx2==2.18.0            # via huggingface-hub
-huggingface-hub==2.6.0    # via kernels, sentence-transformers, tokenizers, transformers
-idna==3.21                # via anyio, email-validator, httpx, httpx2, requests
-jinja2==3.1.6             # via torch
-joblib==1.6.0             # via scikit-learn
-kernels==0.19.1           # via transformers
-limits==5.8.0             # via -r requirements.in
-mako==1.4.3               # via alembic
-markdown-it-py==4.3.0     # via rich
-markupsafe==3.0.4         # via jinja2, mako
-mdurl==0.1.2              # via markdown-it-py
-mpmath==1.3.0             # via sympy
-narwhals==2.30.0          # via scikit-learn
-networkx==3.7             # via torch
-numpy==2.5.5              # via scikit-learn, scipy, sentence-transformers, transformers, -r requirements.in
-opentelemetry-api==1.46.1  # via fastapi, opentelemetry-exporter-http-transport, opentelemetry-exporter-otlp-proto-http, opentelemetry-instrumentation, opentelemetry-instrumentation-sqlalchemy, opentelemetry-sdk, opentelemetry-semantic-conventions
-opentelemetry-exporter-http-transport==0.67b1  # via opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-common==0.67b1  # via opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-common==1.46.1  # via opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-http==1.46.1  # via -r requirements.in
-opentelemetry-instrumentation==0.67b1  # via opentelemetry-instrumentation-sqlalchemy
-opentelemetry-instrumentation-sqlalchemy==0.67b1  # via -r requirements.in
-opentelemetry-proto==1.46.1  # via opentelemetry-exporter-otlp-proto-common, opentelemetry-exporter-otlp-proto-http
-opentelemetry-sdk==1.46.1  # via opentelemetry-exporter-otlp-common, opentelemetry-exporter-otlp-proto-http, -r requirements.in
-opentelemetry-semantic-conventions==0.67b1  # via opentelemetry-instrumentation, opentelemetry-instrumentation-sqlalchemy, opentelemetry-sdk
-packaging==26.4           # via huggingface-hub, kernels, limits, opentelemetry-instrumentation, opentelemetry-instrumentation-sqlalchemy, transformers
-pgvector==0.5.1           # via -r requirements.in
-prometheus-client==0.26.0  # via -r requirements.in
-protobuf==7.36.2          # via googleapis-common-protos, opentelemetry-proto
-psycopg==3.3.9            # via -r requirements.in
-psycopg-binary==3.3.9     # via psycopg
-pydantic==2.14.4          # via fastapi, pydantic-settings, typer, -r requirements.in
-pydantic-core==2.50.5     # via pydantic
-pydantic-settings==2.16.4  # via -r requirements.in
-pygments==2.21.0          # via rich
-pysbd==0.3.4              # via -r requirements.in
-python-dateutil==4.0.0    # via croniter
-python-dotenv==1.2.4      # via pydantic-settings, uvicorn
-pyyaml==6.0.4             # via huggingface-hub, kernels, transformers, uvicorn
-redis==8.2.0              # via rq, -r requirements.in
-regex==2026.12.2          # via transformers
-requests==2.34.2          # via opentelemetry-exporter-http-transport, opentelemetry-exporter-otlp-proto-http
-rich==15.0.0              # via typer
-rq==2.12.0                # via -r requirements.in
-safetensors==0.8.0        # via transformers
-scikit-learn==1.9.1       # via sentence-transformers
-scipy==1.18.1             # via scikit-learn, sentence-transformers
-sentence-transformers==5.7.0  # via -r requirements.in
-setuptools==84.2.1        # via torch
-shellingham==1.5.4        # via typer
-sqlalchemy==2.1.10        # via alembic, -r requirements.in
-starlette==1.10.0         # via fastapi
-sympy==1.14.0             # via torch
-threadpoolctl==3.8.0      # via scikit-learn
-tokenizers==0.23.3        # via sentence-transformers, transformers
-tomlkit==0.15.3           # via kernels
-torch==2.15.0+cpu         # via sentence-transformers, -r requirements.in
-tqdm==4.70.1              # via huggingface-hub, sentence-transformers, transformers
-transformers==5.26.0      # via sentence-transformers
-truststore==0.10.5        # via httpcore2, httpx2
-typer==0.29.3             # via transformers
-typing-extensions==4.16.0  # via alembic, anyio, fastapi, httpx2, huggingface-hub, limits, opentelemetry-api, opentelemetry-exporter-otlp-proto-http, opentelemetry-sdk, opentelemetry-semantic-conventions, psycopg, pydantic, pydantic-core, pydantic-settings, sentence-transformers, sqlalchemy, starlette, torch, typing-inspection
-typing-inspection==0.4.5  # via fastapi, pydantic, pydantic-settings
-tzdata==2026.6            # via python-dateutil
-urllib3==2.8.0            # via requests
-uvicorn==0.55.0           # via -r requirements.in
-uvloop==0.23.0            # via uvicorn
-watchfiles==1.3.0         # via uvicorn
-websockets==17.4          # via uvicorn
-wrapt==2.5.2              # via deprecated, opentelemetry-instrumentation, opentelemetry-instrumentation-sqlalchemy
+alembic==1.20.1
+    # via -r requirements.in
+annotated-doc==0.0.7
+    # via
+    #   fastapi
+    #   typer
+annotated-types==0.8.0
+    # via pydantic
+anyio==4.16.0
+    # via
+    #   fastapi
+    #   httpx
+    #   httpx2
+    #   starlette
+    #   watchfiles
+certifi==2026.11.20
+    # via
+    #   httpcore
+    #   httpx
+    #   requests
+charset-normalizer==3.5.3
+    # via requests
+click==8.5.1
+    # via
+    #   huggingface-hub
+    #   rq
+    #   uvicorn
+cloudpickle==3.1.3
+    # via joblib
+croniter==7.0.0
+    # via rq
+cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2
+    # via torch
+deprecated==3.0.1
+    # via limits
+dnspython==2.9.2
+    # via email-validator
+email-validator==2.4.0
+    # via -r requirements.in
+fastapi==0.165.2
+    # via -r requirements.in
+filelock==4.3.3
+    # via
+    #   huggingface-hub
+    #   torch
+fsspec==2026.9.0
+    # via
+    #   huggingface-hub
+    #   torch
+googleapis-common-protos==1.76.0
+    # via opentelemetry-exporter-otlp-proto-http
+greenlet==3.5.6
+    # via -r requirements.in
+h11==0.16.0
+    # via
+    #   httpcore
+    #   httpcore2
+    #   uvicorn
+hf-xet==1.8.0
+    # via huggingface-hub
+httpcore==1.0.9
+    # via httpx
+httpcore2==2.18.0
+    # via httpx2
+httptools==0.9.0
+    # via uvicorn
+httpx==0.29.0
+    # via -r requirements.in
+httpx2==2.18.0
+    # via huggingface-hub
+huggingface-hub==2.6.0
+    # via
+    #   kernels
+    #   sentence-transformers
+    #   tokenizers
+    #   transformers
+idna==3.21
+    # via
+    #   anyio
+    #   email-validator
+    #   httpx
+    #   httpx2
+    #   requests
+jinja2==3.1.6
+    # via torch
+joblib==1.6.0
+    # via scikit-learn
+kernels==0.19.1
+    # via transformers
+limits==5.8.0
+    # via -r requirements.in
+mako==1.4.3
+    # via alembic
+markdown-it-py==4.3.0
+    # via rich
+markupsafe==3.0.4
+    # via
+    #   jinja2
+    #   mako
+mdurl==0.1.2
+    # via markdown-it-py
+mpmath==1.3.0
+    # via sympy
+narwhals==2.30.0
+    # via scikit-learn
+networkx==3.7
+    # via torch
+numpy==2.5.5
+    # via
+    #   -r requirements.in
+    #   scikit-learn
+    #   scipy
+    #   sentence-transformers
+    #   transformers
+nvidia-cublas==13.4.1.3
+    # via
+    #   cuda-toolkit
+    #   nvidia-cudnn-cu13
+    #   nvidia-cusolver
+nvidia-cuda-cccl==13.3.5.0.6
+    # via nvidia-nvshmem-cu13
+nvidia-cuda-cupti==13.2.86
+    # via cuda-toolkit
+nvidia-cuda-nvrtc==13.2.86
+    # via
+    #   cuda-toolkit
+    #   nvidia-cublas
+nvidia-cuda-runtime==13.2.86
+    # via cuda-toolkit
+nvidia-cudnn-cu13==9.26.0.51
+    # via torch
+nvidia-cufft==12.2.0.57
+    # via cuda-toolkit
+nvidia-cufile==1.17.1.22
+    # via cuda-toolkit
+nvidia-cusolver==12.2.0.11
+    # via cuda-toolkit
+nvidia-cusparse==12.7.10.12
+    # via
+    #   cuda-toolkit
+    #   nvidia-cusolver
+nvidia-cusparselt-cu13==0.8.1
+    # via torch
+nvidia-nccl-cu13==2.30.7
+    # via torch
+nvidia-nvjitlink==13.5.79
+    # via
+    #   cuda-toolkit
+    #   nvidia-cufft
+    #   nvidia-cusolver
+    #   nvidia-cusparse
+nvidia-nvshmem-cu13==3.7.2
+    # via torch
+nvidia-nvtx==13.2.86
+    # via cuda-toolkit
+opentelemetry-api==1.46.1
+    # via
+    #   fastapi
+    #   opentelemetry-exporter-http-transport
+    #   opentelemetry-exporter-otlp-proto-http
+    #   opentelemetry-instrumentation
+    #   opentelemetry-instrumentation-sqlalchemy
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
+opentelemetry-exporter-http-transport[requests]==0.67b1
+    # via opentelemetry-exporter-otlp-proto-http
+opentelemetry-exporter-otlp-common==0.67b1
+    # via opentelemetry-exporter-otlp-proto-http
+opentelemetry-exporter-otlp-proto-common==1.46.1
+    # via opentelemetry-exporter-otlp-proto-http
+opentelemetry-exporter-otlp-proto-http==1.46.1
+    # via -r requirements.in
+opentelemetry-instrumentation==0.67b1
+    # via opentelemetry-instrumentation-sqlalchemy
+opentelemetry-instrumentation-sqlalchemy==0.67b1
+    # via -r requirements.in
+opentelemetry-proto==1.46.1
+    # via
+    #   opentelemetry-exporter-otlp-proto-common
+    #   opentelemetry-exporter-otlp-proto-http
+opentelemetry-sdk==1.46.1
+    # via
+    #   -r requirements.in
+    #   opentelemetry-exporter-otlp-common
+    #   opentelemetry-exporter-otlp-proto-http
+opentelemetry-semantic-conventions==0.67b1
+    # via
+    #   opentelemetry-instrumentation
+    #   opentelemetry-instrumentation-sqlalchemy
+    #   opentelemetry-sdk
+packaging==26.4
+    # via
+    #   huggingface-hub
+    #   kernels
+    #   limits
+    #   opentelemetry-instrumentation
+    #   opentelemetry-instrumentation-sqlalchemy
+    #   transformers
+pgvector==0.5.1
+    # via -r requirements.in
+prometheus-client==0.26.0
+    # via -r requirements.in
+protobuf==7.36.2
+    # via
+    #   googleapis-common-protos
+    #   opentelemetry-proto
+psycopg[binary]==3.3.9
+    # via -r requirements.in
+psycopg-binary==3.3.9
+    # via psycopg
+pydantic==2.14.4
+    # via
+    #   -r requirements.in
+    #   fastapi
+    #   pydantic-settings
+    #   typer
+pydantic-core==2.50.5
+    # via pydantic
+pydantic-settings==2.16.4
+    # via -r requirements.in
+pygments==2.21.0
+    # via rich
+pysbd==0.3.4
+    # via -r requirements.in
+python-dateutil==4.0.0
+    # via croniter
+python-dotenv==1.2.4
+    # via
+    #   pydantic-settings
+    #   uvicorn
+pyyaml==6.0.4
+    # via
+    #   huggingface-hub
+    #   kernels
+    #   transformers
+    #   uvicorn
+redis==8.2.0
+    # via
+    #   -r requirements.in
+    #   rq
+regex==2026.12.2
+    # via transformers
+requests==2.34.2
+    # via
+    #   opentelemetry-exporter-http-transport
+    #   opentelemetry-exporter-otlp-proto-http
+rich==15.0.0
+    # via typer
+rq==3.0.1
+    # via -r requirements.in
+safetensors==0.8.0
+    # via transformers
+scikit-learn==1.9.1
+    # via sentence-transformers
+scipy==1.18.1
+    # via
+    #   scikit-learn
+    #   sentence-transformers
+sentence-transformers==6.3.0
+    # via -r requirements.in
+shellingham==1.5.4
+    # via typer
+sqlalchemy==2.1.10
+    # via
+    #   -r requirements.in
+    #   alembic
+starlette==1.10.0
+    # via fastapi
+sympy==1.14.0
+    # via torch
+threadpoolctl==3.8.0
+    # via scikit-learn
+tokenizers==0.23.3
+    # via
+    #   sentence-transformers
+    #   transformers
+tomlkit==0.15.3
+    # via kernels
+torch==2.15.0
+    # via
+    #   -r requirements.in
+    #   sentence-transformers
+tqdm==4.70.1
+    # via
+    #   huggingface-hub
+    #   sentence-transformers
+    #   transformers
+transformers==5.26.0
+    # via sentence-transformers
+triton==3.9.0
+    # via torch
+truststore==0.10.5
+    # via
+    #   httpcore2
+    #   httpx2
+typer==0.29.3
+    # via transformers
+typing-extensions==4.16.0
+    # via
+    #   alembic
+    #   fastapi
+    #   huggingface-hub
+    #   limits
+    #   opentelemetry-api
+    #   opentelemetry-exporter-otlp-proto-http
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
+    #   pydantic
+    #   pydantic-core
+    #   pydantic-settings
+    #   sentence-transformers
+    #   sqlalchemy
+    #   torch
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   fastapi
+    #   pydantic
+    #   pydantic-settings
+tzdata==2026.6
+    # via python-dateutil
+urllib3==2.8.0
+    # via requests
+uvicorn[standard]==0.55.0
+    # via -r requirements.in
+uvloop==0.23.0
+    # via uvicorn
+watchfiles==1.3.0
+    # via uvicorn
+websockets==17.4
+    # via uvicorn
+wrapt==2.5.2
+    # via
+    #   deprecated
+    #   opentelemetry-instrumentation
+    #   opentelemetry-instrumentation-sqlalchemy
