@@ -1,0 +1,29 @@
+{
+  "description": "KYC document taxonomy. When a search query means one of these concepts (compared by embedding similarity with the aliases), the search also looks for the listed document types. Embedding models know that 'address proof' and 'proof of residence' mean the same thing, but not that a utility bill IS a proof of address; that domain knowledge lives here.",
+  "concepts": [
+    {
+      "name": "proof_of_address",
+      "label": "Proof of address",
+      "aliases": ["proof of address", "address proof", "proof of residence", "residence proof", "address verification", "evidence of address", "proof of domicile"],
+      "document_types": ["utility bill", "electricity bill", "gas bill", "water bill", "council tax bill", "bank statement", "tenancy agreement", "lease agreement", "mortgage statement"]
+    },
+    {
+      "name": "proof_of_identity",
+      "label": "Proof of identity",
+      "aliases": ["proof of identity", "identity proof", "identity document", "ID document", "identity verification", "ID verification", "photo ID"],
+      "document_types": ["passport", "national identity card", "driving licence", "driver's license", "residence permit"]
+    },
+    {
+      "name": "proof_of_income",
+      "label": "Proof of income",
+      "aliases": ["proof of income", "income proof", "income verification", "evidence of income", "salary proof"],
+      "document_types": ["payslip", "salary slip", "tax return", "employment contract", "pension statement"]
+    },
+    {
+      "name": "source_of_funds",
+      "label": "Source of funds",
+      "aliases": ["source of funds", "source of wealth", "origin of funds", "origin of wealth", "funds verification"],
+      "document_types": ["bank statement", "brokerage statement", "sale agreement", "inheritance documents", "dividend statement", "trust distribution"]
+    }
+  ]
+}

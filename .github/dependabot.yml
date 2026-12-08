@@ -1,0 +1,22 @@
+# Weekly pull requests for outdated dependencies, base images and CI actions.
+version: 2
+updates:
+  - package-ecosystem: pip            # requirements*.in -> lock files (pip-compile format)
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      python-dependencies:
+        patterns: ["*"]
+  - package-ecosystem: docker         # Dockerfile base image digest
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker-compose # pgvector and redis image digests
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions # pinned action SHAs
+    directory: /
+    schedule:
+      interval: weekly

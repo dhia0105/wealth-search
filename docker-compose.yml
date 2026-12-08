@@ -1,0 +1,152 @@
+# Requires Docker Compose 2.24+ (env_file with `required: false`).
+# Passwords have no defaults: copy .env.example to .env (and change them outside local dev).
+
+# The app connects as the restricted role created by the `migrate` service.
+x-app-environment: &app-environment
+  DATABASE_URL: postgresql+psycopg://${APP_DB_USER:-wealth_app}:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env (cp .env.example .env)}@db:5432/wealth
+  REDIS_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env (cp .env.example .env)}@redis:6379/0
+  AUDIT_IP_KEY: ${AUDIT_IP_KEY:-}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  LOG_FORMAT: ${LOG_FORMAT:-json}
+  LLM_BASE_URL: ${LLM_BASE_URL:-}
+  LLM_API_KEY: ${LLM_API_KEY:-}
+  LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+
+x-app-build: &app-build
+  context: .
+  target: runtime
+
+x-app-env-file: &app-env-file
+  - path: .env
+    required: false
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+    environment:
+      POSTGRES_USER: wealth
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (cp .env.example .env)}
+      POSTGRES_DB: wealth
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # Over TCP (-h localhost): the temporary server Postgres runs during first-time
+      # initialisation only listens on the socket, so it is not reported as ready.
+      test: ["CMD-SHELL", "pg_isready -h localhost -U wealth -d wealth"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    # Append-only file: queued jobs survive a Redis restart. Password required for clients.
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env (cp .env.example .env)}
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env (cp .env.example .env)}  # used by redis-cli in the healthcheck
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # One-shot: applies migrations as the database owner, creates the restricted app role,
+  # then exits. Only this container ever has the owner password.
+  migrate:
+    build: *app-build
+    image: wealth-search-app
+    command: ["python", "-m", "app.migrate"]
+    restart: "no"
+    env_file: *app-env-file
+    environment:
+      DATABASE_URL: postgresql+psycopg://wealth:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (cp .env.example .env)}@db:5432/wealth
+      APP_DB_USER: ${APP_DB_USER:-wealth_app}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env (cp .env.example .env)}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_FORMAT: ${LOG_FORMAT:-json}
+    healthcheck:
+      disable: true
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: *app-build
+    image: wealth-search-app
+    restart: on-failure
+    env_file: *app-env-file
+    environment:
+      <<: *app-environment
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-1}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  worker:
+    build: *app-build
+    image: wealth-search-app
+    command: ["python", "-m", "app.worker"]
+    restart: on-failure
+    init: true
+    # Lets a running job finish (RQ stops after the current job on SIGTERM).
+    stop_grace_period: 60s
+    env_file: *app-env-file
+    environment:
+      <<: *app-environment
+      # Background jobs may run longer statements than API requests.
+      DB_STATEMENT_TIMEOUT_MS: ${WORKER_DB_STATEMENT_TIMEOUT_MS:-60000}
+    # Not published on the host, so `docker compose up --scale worker=3` works.
+    expose:
+      - "9100"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, urllib.request; urllib.request.urlopen('http://localhost:' + os.environ.get('WORKER_METRICS_PORT', '9100') + '/metrics', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  maintenance:
+    build: *app-build
+    image: wealth-search-app
+    command: ["python", "-m", "app.maintenance"]
+    restart: on-failure
+    init: true
+    env_file: *app-env-file
+    environment:
+      <<: *app-environment
+      DB_STATEMENT_TIMEOUT_MS: ${WORKER_DB_STATEMENT_TIMEOUT_MS:-60000}
+    healthcheck:
+      disable: true
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    environment:
+      TEST_DATABASE_URL: postgresql+psycopg://wealth:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (cp .env.example .env)}@db:5432/wealth_test
+      # /app is read-only for the non-root user; tools write their files to /tmp.
+      COVERAGE_FILE: /tmp/.coverage
+      MYPY_CACHE_DIR: /tmp/.mypy_cache
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  redisdata:

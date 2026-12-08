@@ -1,0 +1,182 @@
+{
+  "description": "Labelled queries over the sample data in scripts/seed.py. 'expected' lists every relevant result as 'client:<email>' or 'document:<title>'. An empty list means nothing relevant exists, so the search should return no results.",
+  "queries": [
+    {
+      "q": "WealthManagement",
+      "type": null,
+      "expected": [
+        "client:john.doe@wealthmanagement.com"
+      ]
+    },
+    {
+      "q": "Jhon Doe",
+      "type": "client",
+      "expected": [
+        "client:john.doe@wealthmanagement.com"
+      ]
+    },
+    {
+      "q": "family office",
+      "type": "client",
+      "expected": [
+        "client:zoe.mueller@alpine-family-office.ch"
+      ]
+    },
+    {
+      "q": "concentrated stock",
+      "type": "client",
+      "expected": [
+        "client:maria.garcia@globalinvest.io"
+      ]
+    },
+    {
+      "q": "retirement",
+      "type": "client",
+      "expected": [
+        "client:a.khan@khanholdings.co.uk"
+      ]
+    },
+    {
+      "q": "John Doe",
+      "type": null,
+      "expected": [
+        "client:john.doe@wealthmanagement.com",
+        "document:Utility bill - March 2026",
+        "document:Investment Policy Statement"
+      ]
+    },
+    {
+      "q": "Maria Garcia",
+      "type": null,
+      "expected": [
+        "client:maria.garcia@globalinvest.io",
+        "document:Passport copy"
+      ]
+    },
+    {
+      "q": "Ahmed Khan",
+      "type": null,
+      "expected": [
+        "client:a.khan@khanholdings.co.uk",
+        "document:Residential lease agreement",
+        "document:Meeting notes - retirement planning"
+      ]
+    },
+    {
+      "q": "retirement income",
+      "type": null,
+      "expected": [
+        "client:a.khan@khanholdings.co.uk",
+        "document:Meeting notes - retirement planning"
+      ]
+    },
+    {
+      "q": "passport",
+      "type": null,
+      "expected": [
+        "document:Passport copy"
+      ]
+    },
+    {
+      "q": "address proof",
+      "type": "document",
+      "expected": [
+        "document:Utility bill - March 2026",
+        "document:Bank statement - September 2026",
+        "document:Residential lease agreement"
+      ]
+    },
+    {
+      "q": "proof of residence",
+      "type": "document",
+      "expected": [
+        "document:Utility bill - March 2026",
+        "document:Bank statement - September 2026",
+        "document:Residential lease agreement"
+      ]
+    },
+    {
+      "q": "identity document",
+      "type": "document",
+      "expected": [
+        "document:Passport copy"
+      ]
+    },
+    {
+      "q": "ID verification",
+      "type": "document",
+      "expected": [
+        "document:Passport copy"
+      ]
+    },
+    {
+      "q": "electricity",
+      "type": "document",
+      "expected": [
+        "document:Utility bill - March 2026"
+      ]
+    },
+    {
+      "q": "portfolio allocation",
+      "type": "document",
+      "expected": [
+        "document:Investment Policy Statement",
+        "document:Brokerage statement Q3 2026"
+      ]
+    },
+    {
+      "q": "risk tolerance",
+      "type": "document",
+      "expected": [
+        "document:Investment Policy Statement"
+      ]
+    },
+    {
+      "q": "income tax",
+      "type": "document",
+      "expected": [
+        "document:2025 tax return summary"
+      ]
+    },
+    {
+      "q": "rental income",
+      "type": "document",
+      "expected": [
+        "document:Residential lease agreement",
+        "document:2025 tax return summary",
+        "document:Meeting notes - retirement planning"
+      ]
+    },
+    {
+      "q": "pension planning",
+      "type": "document",
+      "expected": [
+        "document:Meeting notes - retirement planning",
+        "document:2025 tax return summary"
+      ]
+    },
+    {
+      "q": "account balance",
+      "type": "document",
+      "expected": [
+        "document:Bank statement - September 2026",
+        "document:Brokerage statement Q3 2026"
+      ]
+    },
+    {
+      "q": "xqzvkw",
+      "type": null,
+      "expected": []
+    },
+    {
+      "q": "chocolate cake recipe",
+      "type": "document",
+      "expected": []
+    },
+    {
+      "q": "football match results",
+      "type": "document",
+      "expected": []
+    }
+  ]
+}

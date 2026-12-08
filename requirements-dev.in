@@ -1,0 +1,10 @@
+# Test and lint tools, constrained to the runtime lock. Regenerate requirements-dev.txt with:
+#   uv pip compile requirements-dev.in -o requirements-dev.txt --python-version 3.12 \
+#     --python-platform x86_64-manylinux_2_28
+-c requirements.txt
+pytest>=8.3
+ruff>=0.8
+fakeredis>=2.26
+mypy>=1.13
+pytest-cov>=6
+pip-audit>=2.7
